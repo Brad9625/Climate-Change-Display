@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,7 +8,8 @@
 
     <title>Global Climate Change Dashboard</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -19,69 +21,138 @@
 
     <main>
 
+        <!-- Introduction -->
         <section class="introduction">
             <h2>Understanding Climate Change</h2>
 
             <p>
-                Explore historical global temperature changes
-                and carbon emissions using data from NASA
-                and the World Bank.
+                Explore historical global temperature changes and
+                carbon emissions using data from NASA and the World Bank.
             </p>
         </section>
 
+
+        <!-- Dashboard -->
         <section class="dashboard">
+
             <h2>Climate Data</h2>
 
-        <div class="summary-cards">
+            <!-- Summary cards -->
+            <div class="summary-cards">
 
-            <div class="summary-card">
-                <h3>Latest Global Temperature</h3>
-                <p id="latestTemperature">Loading...</p>
-                <span>Temperature anomaly (°C)</span>
+                <div class="summary-card">
+                    <h3>Latest Global Temperature</h3>
+                    <p id="latestTemperature">Loading...</p>
+                    <span>Temperature anomaly (°C)</span>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Latest CO₂ Emissions</h3>
+                    <p id="latestEmissions">Loading...</p>
+                    <span>Tonnes per person</span>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Temperature Change Since 1970</h3>
+                    <p id="temperatureChange">Loading...</p>
+                    <span>Change in temperature anomaly (°C)</span>
+                </div>
+
+                <div class="summary-card">
+                    <h3>CO₂ Change Since First Available Year</h3>
+                    <p id="emissionsChange">Loading...</p>
+                    <span>Change in tonnes per person</span>
+                </div>
+
             </div>
 
-            <div class="summary-card">
-                <h3>Latest CO₂ Emissions</h3>
-                <p id="latestEmissions">Loading...</p>
-                <span>Tonnes per person</span>
+
+            <div id="data-status">
+                Loading climate data...
             </div>
 
-            <div class="summary-card">
-                <h3>Temperature Change Since 1970</h3>
-                <p id="temperatureChange">Loading...</p>
-                <span>Change in temperature anomaly (°C)</span>
-            </div>
 
-            <div class="summary-card">
-                <h3>CO₂ Change Since First Available Year (1970+)</h3>
-                <p id="emissionsChange">Loading...</p>
-                <span>Change in tonnes per person</span>
-            </div>
-
-        </div>
-
-            <div id="data-status">Loading climate data...</div>
-
+            <!-- Temperature chart -->
             <div class="chart-container">
+
                 <h3>Global Temperature Changes (1970 onwards)</h3>
+
                 <canvas id="temperatureChart"></canvas>
+
             </div>
 
+
+            <!-- Per person emissions chart -->
             <div class="chart-container">
 
-            <h3>CO₂ Emissions per Person</h3>
+                <h3>CO₂ Emissions per Person</h3>
 
-            <label for="countrySelect">Select a country:</label>
+                <label for="countrySelect">
+                    Select a country:
+                </label>
 
-            <select id="countrySelect">
-                <option value="">Loading countries...</option>
-            </select>
+                <select id="countrySelect"></select>
 
-            <canvas id="emissionsChart"></canvas>
+                <canvas id="emissionsChart"></canvas>
 
             </div>
 
-            <!-- Historical Climate Analysis -->
+
+            <!-- Global bubble chart -->
+            <div class="bubble-section">
+
+                <h2>Global CO₂ Emissions Comparison</h2>
+
+                <p>
+                    Compare countries by their CO₂ emissions per person
+                    and total annual emissions. Bubble size represents
+                    estimated population.
+                </p>
+
+                <div class="bubble-controls">
+
+                    <label for="yearSlider">
+                        Historical Year:
+                        <strong id="selectedYear">1970</strong>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="yearSlider"
+                        min="1970"
+                        max="2024"
+                        value="1970"
+                        step="1"
+                    >
+
+                    <div class="animation-controls">
+
+                        <button id="playButton" type="button">
+                            Play Animation
+                        </button>
+
+                        <button id="resetButton" type="button">
+                            Reset Year
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="bubble-chart-container">
+                    <canvas id="bubbleChart"></canvas>
+                </div>
+
+                <p class="chart-note">
+                    Population is estimated from total emissions divided
+                    by emissions per person. Countries with missing or
+                    invalid values are excluded for the selected year.
+                </p>
+
+            </div>
+
+
+            <!-- Historical analysis -->
             <section class="analysis-section">
 
                 <h2>Historical Climate Analysis</h2>
@@ -92,23 +163,39 @@
                 </p>
 
                 <div class="analysis-card">
+
                     <h3>Global Temperature Trends</h3>
-                    <p id="temperatureAnalysis">Analysing temperature data...</p>
+
+                    <p id="temperatureAnalysis">
+                        Analysing temperature data...
+                    </p>
+
                 </div>
 
                 <div class="analysis-card">
+
                     <h3>Country CO₂ Emissions Trends</h3>
-                    <p id="emissionsAnalysis">Analysing emissions data...</p>
+
+                    <p id="emissionsAnalysis">
+                        Analysing emissions data...
+                    </p>
+
                 </div>
 
                 <div class="analysis-card">
+
                     <h3>Temperature and Emissions Comparison</h3>
-                    <p id="comparisonAnalysis">Comparing historical trends...</p>
+
+                    <p id="comparisonAnalysis">
+                        Comparing historical trends...
+                    </p>
+
                 </div>
 
             </section>
 
-            <!-- Data Sources -->
+
+            <!-- Data sources -->
             <section class="sources-section">
 
                 <h2>Data Sources and Methodology</h2>
@@ -116,37 +203,38 @@
                 <ul>
                     <li>
                         <strong>NASA GISTEMP:</strong>
-                        Global annual temperature anomalies, measured in °C
+                        Global annual temperature anomalies measured
                         relative to the 1951–1980 average.
                     </li>
 
                     <li>
                         <strong>World Bank:</strong>
-                        CO₂ emissions excluding LULUCF per person,
-                        measured in tonnes of CO₂-equivalent per person.
+                        CO₂ emissions excluding LULUCF, measured in
+                        tonnes of CO₂-equivalent per person and
+                        million tonnes in total.
                     </li>
                 </ul>
 
                 <p>
-                    The analysis uses available annual observations from 1970 onwards.
-                    Missing observations are excluded from calculations.
-                    Temperature and emissions trends are compared descriptively;
-                    this does not establish that one causes the other.
+                    The analysis uses available annual observations
+                    from 1970 onwards. Missing observations are excluded.
+                    The bubble chart estimates population using total
+                    emissions divided by emissions per person.
+                    Correlation does not establish causation.
                 </p>
 
             </section>
 
-
-            <!-- Chart.js library -->
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-            <!-- Our dashboard JavaScript -->
-            <script src="{{ url_for('static', filename='script.js') }}"></script>
         </section>
 
     </main>
 
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
 </body>
-
 </html>
-

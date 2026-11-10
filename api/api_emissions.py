@@ -126,4 +126,92 @@ def get_emissions_data():
     return None
 
 
+def get_total_emissions_data():
+
+    # World Bank total CO2 emissions indicator
+    url = (
+        "https://api.worldbank.org/v2/country/all/"
+        "indicator/EN.GHG.CO2.MT.CE.AR5"
+    )
+
+    parameters = {
+        "format": "json",
+        "date": "1970:2024",
+        "per_page": 20000
+    }
+
+    try:
+        print("Connecting to World Bank total emissions API...")
+
+        response = requests.get(
+            url,
+            params=parameters,
+            timeout=30
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        if not isinstance(data, list) or len(data) < 2 or data[1] is None:
+            print("No total emissions records returned.")
+            return None
+
+        df = pd.DataFrame(data[1])
+
+        # Extract country names
+        df["country"] = df["country"].apply(
+            lambda x: x["value"] if isinstance(x, dict) else x
+        )
+
+        # Keep useful columns
+        df = df[[
+            "country",
+            "countryiso3code",
+            "date",
+            "value"
+        ]]
+
+        # Rename columns
+        df = df.rename(columns={
+            "country": "Country",
+            "countryiso3code": "Country_Code",
+            "date": "Year",
+            "value": "Total_CO2_Emissions"
+        })
+
+        # Convert values
+        df["Year"] = pd.to_numeric(df["Year"], errors="coerce")
+
+        df["Total_CO2_Emissions"] = pd.to_numeric(
+            df["Total_CO2_Emissions"],
+            errors="coerce"
+        )
+
+        # Remove missing records and regional aggregates
+        df = df.dropna(subset=[
+            "Year",
+            "Total_CO2_Emissions"
+        ])
+
+        df = df[
+            df["Country_Code"].astype(str).str.len() == 3
+        ]
+
+        df = df.sort_values(["Country", "Year"])
+
+        print("Total emissions successfully retrieved!")
+        print("Total records:", len(df))
+
+        return df
+
+    except requests.exceptions.RequestException as error:
+        print("API connection error:", error)
+
+    except (ValueError, KeyError, TypeError, IndexError) as error:
+        print("Data processing error:", error)
+
+    return None
+
+
 

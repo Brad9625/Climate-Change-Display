@@ -1,4 +1,6 @@
 
+/* GENERAL PAGE STYLING */
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -16,6 +18,10 @@ header {
 header h1 {
     margin: 0;
     font-size: 32px;
+}
+
+header p {
+    margin-bottom: 5px;
 }
 
 main {
@@ -36,29 +42,8 @@ h2 {
     color: #164e63;
 }
 
-#data-status {
-    padding: 15px;
-    background-color: #ecfeff;
-    border-radius: 8px;
-}
 
-.chart-container {
-    width: 100%;
-    margin-top: 25px;
-}
-
-.chart-container select {
-    padding: 10px;
-    margin: 15px 0 25px;
-    border-radius: 5px;
-    border: 1px solid #cbd5e1;
-    font-size: 15px;
-    background-color: white;
-}
-
-.chart-container canvas {
-    margin-top: 15px;
-}
+/* SUMMARY CARDS */
 
 .summary-cards {
     display: grid;
@@ -93,16 +78,116 @@ h2 {
     color: #64748b;
 }
 
-@media (max-width: 650px) {
-    .summary-cards {
-        grid-template-columns: 1fr;
-    }
+
+/* DATA STATUS */
+
+#data-status {
+    padding: 15px;
+    background-color: #ecfeff;
+    border-radius: 8px;
+    margin: 20px 0;
 }
 
 
-.analysis-section,
-.sources-section {
+/* CHARTS */
+
+.chart-container {
+    width: 100%;
     margin-top: 35px;
+    margin-bottom: 45px;
+}
+
+.chart-container h3 {
+    color: #164e63;
+    margin-bottom: 20px;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+#countrySelect {
+    display: block;
+    width: 50%;
+    max-width: 450px;
+    padding: 10px;
+    margin: 12px 0 25px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: white;
+}
+
+
+/* BUBBLE CHART SECTION */
+
+.bubble-section {
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.bubble-section h2 {
+    margin-bottom: 10px;
+}
+
+.bubble-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0;
+    padding: 20px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+}
+
+.bubble-controls label {
+    color: #164e63;
+}
+
+#yearSlider {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #0e7490;
+}
+
+.animation-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.animation-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #164e63;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.animation-controls button:hover {
+    background-color: #0e7490;
+}
+
+.bubble-chart-container {
+    position: relative;
+    width: 100%;
+    height: 550px;
+}
+
+.chart-note {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+
+/* HISTORICAL ANALYSIS */
+
+.analysis-section {
+    margin-top: 45px;
 }
 
 .analysis-card {
@@ -118,15 +203,50 @@ h2 {
     margin-top: 0;
 }
 
-.analysis-card p,
-.sources-section p,
-.sources-section li {
+.analysis-card p {
     line-height: 1.7;
     color: #475569;
 }
 
+
+/* DATA SOURCES */
+
 .sources-section {
+    margin-top: 40px;
     background-color: #f1f5f9;
-    padding: 22px;
+    padding: 25px;
     border-radius: 10px;
+}
+
+.sources-section li,
+.sources-section p {
+    line-height: 1.7;
+    color: #475569;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    main {
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    #countrySelect {
+        width: 100%;
+    }
+
+    .bubble-chart-container {
+        height: 400px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
 }
