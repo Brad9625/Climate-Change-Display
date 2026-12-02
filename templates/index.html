@@ -27,10 +27,27 @@
 
             <p>
                 Explore historical global temperature changes and
-                carbon emissions using data from NASA and the World Bank.
+                carbon emissions using data from NASA and the World Bank. The IPCC synthesis report provides wider context for observed climate change (Intergovernmental Panel on Climate Change, 2023).
             </p>
         </section>
 
+
+
+        <!-- Investigation questions and success measures -->
+        <section class="introduction">
+            <h2>Investigation Questions</h2>
+
+            <ol>
+                <li>
+                    <strong>How has the global temperature anomaly changed across the years covered by the data?</strong>
+                    <p><strong>Success measure:</strong> Compare the first and latest available annual values, and estimate the overall linear trend in degrees C per year.</p>
+                </li>
+                <li>
+                    <strong>How have CO2-equivalent emissions per person changed across the selected countries?</strong>
+                    <p><strong>Success measure:</strong> For each selected country, compare its first and latest available values and estimate the trend in tonnes per person per year. Use the bubble chart to compare countries in the selected year.</p>
+                </li>
+            </ol>
+        </section>
 
         <!-- Dashboard -->
         <section class="dashboard">
@@ -98,6 +115,37 @@
             </div>
 
 
+            <!-- Selected country comparison -->
+            <div class="chart-container">
+
+                <h3>Per-Person Emissions: Selected Country Comparison</h3>
+
+                <p class="country-comparison-note">
+                    This illustrative sample compares Australia, India, the United Kingdom and the United States.
+                    It is not representative of every country. Each row uses available annual observations from 1970 onward;
+                    the period and observation count show the coverage used.
+                </p>
+
+                <div class="comparison-table-wrap">
+                    <table class="country-comparison-table">
+                        <caption>Annual emissions in tonnes of CO2-equivalent per person</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Country</th>
+                                <th scope="col">Years available</th>
+                                <th scope="col">First value</th>
+                                <th scope="col">Latest value</th>
+                                <th scope="col">Net change</th>
+                                <th scope="col">Trend per year</th>
+                            </tr>
+                        </thead>
+                        <tbody id="countryComparisonRows">
+                            <tr><td colspan="6">Loading comparison...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
             <!-- Global bubble chart -->
             <div class="bubble-section">
 
@@ -192,6 +240,15 @@
 
                 </div>
 
+                <div class="analysis-card">
+
+                    <h3>Evidence-based Summary</h3>
+
+                    <p id="findingsConclusion">
+                        Preparing a summary from the available observations...
+                    </p>
+
+                </div>
             </section>
 
 
@@ -204,14 +261,14 @@
                     <li>
                         <strong>NASA GISTEMP:</strong>
                         Global annual temperature anomalies measured
-                        relative to the 1951–1980 average.
+                        relative to the 1951–1980 average (GISTEMP Team, 2026; Lenssen et al., 2024).
                     </li>
 
                     <li>
                         <strong>World Bank:</strong>
                         CO₂ emissions excluding LULUCF, measured in
                         tonnes of CO₂-equivalent per person and
-                        million tonnes in total.
+                        million tonnes in total (World Bank, n.d.-a, n.d.-b; European Commission, Joint Research Centre, 2024).
                     </li>
                 </ul>
 
@@ -222,6 +279,122 @@
                     emissions divided by emissions per person.
                     Correlation does not establish causation.
                 </p>
+
+            </section>
+
+            <!-- Method choices and limitations -->
+            <section class="sources-section">
+
+                <h2>Method Choices and Limitations</h2>
+
+                <ul>
+                    <li>
+                        <strong>Linear trend:</strong>
+                        A straight line is fitted to the annual values to summarise their average direction
+                        and rate of change over the observed years. This is easy to interpret, but a single
+                        line can oversimplify changes that rise or fall at different rates. The estimated
+                        trend can also depend on the years included.
+                    </li>
+                    <li>
+                        <strong>First-to-latest change:</strong>
+                        Comparing the first and latest available values gives a simple measure of net change.
+                        It does not show the fluctuations between those two years, so it is interpreted
+                        alongside the full time-series chart.
+                    </li>
+                    <li>
+                        <strong>Pearson correlation:</strong>
+                        This measures the direction and strength of a linear association for years where
+                        both measures are available (National Institute of Standards and Technology, n.d.). It does not establish cause and effect. Because these
+                        are annual time series, shared trends or dependence between nearby years can make
+                        the association misleading. The comparison also pairs global temperature with
+                        emissions per person for one selected country, so it is treated as exploratory.
+                    </li>
+                    <li>
+                        <strong>Data coverage:</strong>
+                        Missing or invalid observations are excluded. Each result therefore applies only
+                        to the years and records shown in the analysis. The trend and correlation summaries
+                        report the number of observations and the years covered where available. Bubble
+                        sizes use an estimated population derived from emissions totals and per-person
+                        emissions, rather than a directly observed population value.
+                    </li>
+                </ul>
+
+            </section>
+            <!-- Legal, ethical, equality and diversity review -->
+            <section class="sources-section">
+
+                <h2>Legal, Ethical, Equality and Diversity Review</h2>
+
+                <ul>
+                    <li>
+                        <strong>Legal and data use:</strong>
+                        This dashboard uses NASA GISTEMP temperature data and World Bank emissions indicators.
+                        NASA asks users to cite the GISTEMP data page and a recent supporting publication.
+                        World Bank Data Catalog datasets are generally available under CC BY 4.0 unless the
+                        indicator metadata specify different terms. Credit the original data providers and
+                        do not imply that NASA or the World Bank endorses this dashboard.
+                        See the <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener noreferrer">NASA GISTEMP citation guidance</a>
+                        and <a href="https://data.worldbank.org/summary-terms-of-use" target="_blank" rel="noopener noreferrer">World Bank dataset terms</a> (World Bank, n.d.-c).
+                    </li>
+                    <li>
+                        <strong>Ethical use:</strong>
+                        The data are annual global or country-level summaries and contain no person-level
+                        identifiers in this dashboard. The findings describe patterns in these measures;
+                        a correlation across time does not show that one measure caused another. Population
+                        in the bubble chart is estimated from total emissions divided by emissions per person,
+                        so it should be read as an estimate rather than an independently observed count.
+                    </li>
+                    <li>
+                        <strong>Equality and diversity:</strong>
+                        Country averages can hide differences between communities and demographic groups.
+                        Missing values and invalid country codes are excluded, so some countries or years may
+                        not appear. The comparisons therefore describe only the available observations and
+                        should not be assumed to represent every population equally.
+                    </li>
+                </ul>
+
+            </section>
+
+            <!-- Formal references -->
+            <section class="sources-section">
+
+                <h2>References</h2>
+                <p>References are formatted in APA style. Dataset and indicator pages may update, so access dates are included.</p>
+
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding-left: 1.5em; text-indent: -1.5em;">
+                        European Commission, Joint Research Centre. (2024). <em>EDGAR_2024_GHG: Global greenhouse gas emissions</em> [Data set].
+                        <a href="https://edgar.jrc.ec.europa.eu/dataset_ghg2024" target="_blank" rel="noopener noreferrer">https://edgar.jrc.ec.europa.eu/dataset_ghg2024</a>
+                    </li>
+                    <li style="padding-left: 1.5em; text-indent: -1.5em;">
+                        GISTEMP Team. (2026). <em>GISS surface temperature analysis (GISTEMP), version 4</em> [Data set]. NASA Goddard Institute for Space Studies. Retrieved December 2, 2026, from
+                        <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener noreferrer">https://data.giss.nasa.gov/gistemp/</a>
+                    </li>
+                    <li style="padding-left: 1.5em; text-indent: -1.5em;">
+                        Intergovernmental Panel on Climate Change. (2023). <em>Summary for policymakers</em>. In <em>Climate change 2023: Synthesis report</em> (pp. 1-34).
+                        <a href="https://doi.org/10.59327/IPCC/AR6-9789291691647.001" target="_blank" rel="noopener noreferrer">https://doi.org/10.59327/IPCC/AR6-9789291691647.001</a>
+                    </li>
+                    <li style="padding-left: 1.5em; text-indent: -1.5em;">
+                        Lenssen, N., Schmidt, G. A., Hendrickson, M., Jacobs, P., Menne, M. J., &amp; Ruedy, R. (2024). A NASA GISTEMPv4 observational uncertainty ensemble. <em>Journal of Geophysical Research: Atmospheres, 129</em>(17), e2023JD040179.
+                        <a href="https://doi.org/10.1029/2023JD040179" target="_blank" rel="noopener noreferrer">https://doi.org/10.1029/2023JD040179</a>
+                    </li>
+                    <li style="padding-left: 1.5em; text-indent: -1.5em;">
+                        National Institute of Standards and Technology. (n.d.). <em>Correlation (LET)</em>. Dataplot reference manual. Retrieved December 2, 2026, from
+                        <a href="https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/correlat.htm" target="_blank" rel="noopener noreferrer">https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/correlat.htm</a>
+                    </li>
+                    <li style="padding-left: 1.5em; text-indent: -1.5em;">
+                        World Bank. (n.d.-a). <em>Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)</em> [Indicator metadata]. <em>World Development Indicators</em>. Retrieved December 2, 2026, from
+                        <a href="https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EN.GHG.CO2.PC.CE.AR5" target="_blank" rel="noopener noreferrer">https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EN.GHG.CO2.PC.CE.AR5</a>
+                    </li>
+                    <li style="padding-left: 1.5em; text-indent: -1.5em;">
+                        World Bank. (n.d.-b). <em>Carbon dioxide (CO2) emissions (total) excluding LULUCF (Mt CO2e)</em> [Indicator metadata]. <em>World Development Indicators</em>. Retrieved December 2, 2026, from
+                        <a href="https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EN.GHG.CO2.MT.CE.AR5" target="_blank" rel="noopener noreferrer">https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EN.GHG.CO2.MT.CE.AR5</a>
+                    </li>
+                    <li style="padding-left: 1.5em; text-indent: -1.5em;">
+                        World Bank. (n.d.-c). <em>Summary terms of use: Data</em>. Retrieved December 2, 2026, from
+                        <a href="https://data.worldbank.org/summary-terms-of-use" target="_blank" rel="noopener noreferrer">https://data.worldbank.org/summary-terms-of-use</a>
+                    </li>
+                </ul>
 
             </section>
 

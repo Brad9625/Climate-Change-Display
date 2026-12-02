@@ -266,11 +266,6 @@ fetch("/api/climate-data")
             return true;
         }
 
-        console.log(
-            "Countries included in bubble chart:",
-            bubbleCountries
-        );
-
 
         // ==================================
         // FILTER OUT WORLD BANK AGGREGATES
@@ -707,6 +702,54 @@ fetch("/api/climate-data")
         }
 
         // ==================================
+        function updateCountryComparison() {
+            const comparisonCountries = [
+                "Australia",
+                "India",
+                "United Kingdom",
+                "United States"
+            ];
+
+            const tableBody = document.getElementById("countryComparisonRows");
+            tableBody.textContent = "";
+
+            comparisonCountries.forEach(country => {
+                const observations = validObservations(
+                    emissions.filter(record => record.Country === country),
+                    "Year",
+                    "CO2_Emissions"
+                );
+
+                const row = document.createElement("tr");
+                const first = observations[0];
+                const latest = observations[observations.length - 1];
+                const trend = linearTrend(observations);
+                const change = first && latest
+                    ? latest.value - first.value
+                    : null;
+
+                const values = observations.length === 0
+                    ? [country, "No data", "-", "-", "-", "-"]
+                    : [
+                        country,
+                        `${first.year}–${latest.year} (n = ${observations.length})`,
+                        first.value.toFixed(2),
+                        latest.value.toFixed(2),
+                        `${change >= 0 ? "+" : ""}${change.toFixed(2)}`,
+                        trend === null
+                            ? "Insufficient data"
+                            : `${trend >= 0 ? "+" : ""}${trend.toFixed(4)}`
+                    ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                tableBody.appendChild(row);
+            });
+        }
         // PEARSON CORRELATION
         // ==================================
 
@@ -817,6 +860,39 @@ fetch("/api/climate-data")
 
             document.getElementById("comparisonAnalysis").textContent =
                 comparisonMessage;
+
+            const findingParts = [];
+
+            if (temperatureSlope !== null) {
+                findingParts.push(
+                    `Across ${temperatureYears} observations (${temperatureObservations[0].year}–${temperatureObservations[temperatureYears - 1].year}), global temperature has an overall fitted trend of ${temperatureSlope.toFixed(4)} °C per year (${(temperatureSlope * 10).toFixed(3)} °C per decade).`
+                );
+            }
+
+            if (emissionsSlope !== null) {
+                findingParts.push(
+                    `For ${selectedCountry}, per-person emissions have an overall fitted trend of ${emissionsSlope.toFixed(4)} tonnes per person per year across ${emissionsYears} observations (${emissionsObservations[0].year}–${emissionsObservations[emissionsYears - 1].year}). This summarizes the full period; the chart shows year-to-year changes.`
+                );
+            }
+
+            if (correlation === null) {
+                findingParts.push(
+                    `Only ${pairs.length} matched years are available, so a Pearson correlation could not be calculated.`
+                );
+            } else {
+                const associationDirection = correlation > 0
+                    ? "positive"
+                    : correlation < 0
+                        ? "negative"
+                        : "near-zero";
+
+                findingParts.push(
+                    `The Pearson correlation is r = ${correlation.toFixed(3)} across ${pairs.length} matched years, indicating a ${associationDirection} linear association. This is descriptive, not causal: the comparison pairs global temperature with national emissions over time, and shared time trends may influence the correlation.`
+                );
+            }
+
+            document.getElementById("findingsConclusion").textContent =
+                findingParts.join(" ");
         }
 
         // ==================================
@@ -835,6 +911,7 @@ fetch("/api/climate-data")
 
         updateEmissionsChart();
         updateBubbleChart();
+        updateCountryComparison();
         updateEmissionsSummary();
         updateClimateAnalysis();
 
